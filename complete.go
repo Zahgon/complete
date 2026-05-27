@@ -1,12 +1,7 @@
 package complete
 
 import (
-	"flag"
-	"fmt"
 	"io"
-	"os"
-	"strconv"
-	"strings"
 
 	"github.com/posener/complete/cmd"
 )
@@ -29,21 +24,11 @@ type Complete struct {
 // IMPORTANT: it must be the same name - if the auto complete
 // completes the 'go' command, name must be equal to "go".
 // command is the struct of the command completion.
-func New(name string, command Command) *Complete {
-	return &Complete{
-		Command: command,
-		CLI:     cmd.CLI{Name: name},
-		Out:     os.Stdout,
-	}
-}
+func New(name string, command Command) *Complete { _ = "STUB: not implemented"; return nil }
 
 // Run runs the completion and add installation flags beforehand.
 // The flags are added to the main flag CommandLine variable.
-func (c *Complete) Run() bool {
-	c.AddFlags(nil)
-	flag.Parse()
-	return c.Complete()
-}
+func (c *Complete) Run() bool { _ = "STUB: not implemented"; return false }
 
 // Complete a command from completion line in environment variable,
 // and print out the complete options.
@@ -51,54 +36,20 @@ func (c *Complete) Run() bool {
 // any of the given flags, false otherwise
 // For installation: it assumes that flags were added and parsed before
 // it was called.
-func (c *Complete) Complete() bool {
-	line, point, ok := getEnv()
-	if !ok {
-		// make sure flags parsed,
-		// in case they were not added in the main program
-		return c.CLI.Run()
-	}
+func (c *Complete) Complete() bool { _ = "STUB: not implemented"; return false }
 
-	if point >= 0 && point < len(line) {
-		line = line[:point]
-	}
+// make sure flags parsed,
+// in case they were not added in the main program
 
-	Log("Completing phrase: %s", line)
-	a := newArgs(line)
-	Log("Completing last field: %s", a.Last)
-	options := c.Command.Predict(a)
-	Log("Options: %s", options)
+// filter only options that match the last argument
 
-	// filter only options that match the last argument
-	matches := []string{}
-	for _, option := range options {
-		if strings.HasPrefix(option, a.Last) {
-			matches = append(matches, option)
-		}
-	}
-	Log("Matches: %s", matches)
-	c.output(matches)
-	return true
-}
+func getEnv() (line string, point int, ok bool) { _ = "STUB: not implemented"; return "", 0, false }
 
-func getEnv() (line string, point int, ok bool) {
-	line = os.Getenv(envLine)
-	if line == "" {
-		return
-	}
-	point, err := strconv.Atoi(os.Getenv(envPoint))
-	if err != nil {
-		// If failed parsing point for some reason, set it to point
-		// on the end of the line.
-		Log("Failed parsing point %s: %v", os.Getenv(envPoint), err)
-		point = len(line)
-	}
-	return line, point, true
-}
+// If failed parsing point for some reason, set it to point
+// on the end of the line.
 
 func (c *Complete) output(options []string) {
+	_ = "STUB: not implemented"
 	// stdout of program defines the complete options
-	for _, option := range options {
-		fmt.Fprintln(c.Out, option)
-	}
+	return
 }

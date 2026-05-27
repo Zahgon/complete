@@ -9,15 +9,8 @@ type Predictor interface {
 // PredictOr unions two predicate functions, so that the result predicate
 // returns the union of their predication
 func PredictOr(predictors ...Predictor) Predictor {
-	return PredictFunc(func(a Args) (prediction []string) {
-		for _, p := range predictors {
-			if p == nil {
-				continue
-			}
-			prediction = append(prediction, p.Predict(a)...)
-		}
-		return
-	})
+	_ = "STUB: not implemented"
+	return *new(Predictor)
 }
 
 // PredictFunc determines what terms can follow a command or a flag
@@ -26,12 +19,7 @@ func PredictOr(predictors ...Predictor) Predictor {
 type PredictFunc func(Args) []string
 
 // Predict invokes the predict function and implements the Predictor interface
-func (p PredictFunc) Predict(a Args) []string {
-	if p == nil {
-		return nil
-	}
-	return p(a)
-}
+func (p PredictFunc) Predict(a Args) []string { _ = "STUB: not implemented"; return nil }
 
 // PredictNothing does not expect anything after.
 var PredictNothing Predictor
